@@ -1,16 +1,28 @@
-create database carrosdb;
-use carrosdb;
-create table cad_cli(
+create database rap;
+drop database rap;
+use rap;
+create table clientes(
     id int primary key auto_increment,
     nome varchar (100) not null
+    idade int
     );
-    cretate table cad_carros(
+    cretate table carros(
         id int primary key auto_increment,
         nome varchar (100) not null,
-        pco float 
 );
-create table vdas(
+create table vendas(
     id int primary key auto_increment,
-    cli_id int,
+    cliente_id int,
     carro_id int
+    foreign key (carro_id) references carros(id)
+     foreign key (clientes_id) references clientes(id)
 );
+insert into carros (nome) values ('ferrari') 
+insert into carros (nome) values ('gauss')
+insert into vendas (carro_id, cliente_id) values (1,100);
+
+
+
+select * from carros;
+select * from clientes;
+select * from vendas;
